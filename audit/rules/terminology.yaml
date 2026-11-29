@@ -1,0 +1,44 @@
+version: 1
+description: 用语一致性规则；依据 AGENT.md 第 8 条，生物学工作限定在生物学用语内部，不用比喻句
+
+# 英文连接词出现在中文句子里视为机械翻译腔；专业术语英文名由 lexicon/bio_terms.csv 白名单管理
+forbid_en_connectors:
+  - however
+  - thus
+  - therefore
+  - moreover
+  - furthermore
+  - nevertheless
+  - 'in order to'
+  - 'so that'
+  - 'note that'
+  - 'i.e.'
+  - 'e.g.'
+  - 'etc.'
+  - 'in terms of'
+  - 'it is worth'
+
+# 比喻句标记；专业文本里出现即报警
+forbid_metaphor_markers:
+  - 像……一样
+  - 如同
+  - 好比
+  - 仿佛
+  - 宛如
+  - 犹如
+  - 比喻
+  - 就好比
+
+# 逻辑用词误用：左为错误串，右为规范串
+logic_corrections:
+  充分必要: 充要
+  必要充分: 充要
+  充分且必要: 充要
+  当且仅当且: 当且仅当
+  等价与充要混用: 分开表述
+
+# 允许保留英文原名的专业术语，配合括号中文；完整白名单见 lexicon/bio_terms.csv
+en_terms_policy:
+  file: lexicon/bio_terms.csv
+  bracket_chinese_required: true
+  note: 术语英文名允许出现在题面，须为白名单词或数学符号；英文连接词一律禁用

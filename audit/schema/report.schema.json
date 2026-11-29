@@ -1,0 +1,30 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "单册审核报告",
+  "description": "cli.py check 每个 target 产出的报告结构；passed 为 false 时 errors 至少一项",
+  "type": "object",
+  "required": ["target", "passed", "nodes", "leaves", "depth", "errors"],
+  "properties": {
+    "target": {"type": "string"},
+    "passed": {"type": "boolean"},
+    "nodes": {"type": "integer", "minimum": 0},
+    "leaves": {"type": "integer", "minimum": 0},
+    "depth": {"type": "integer", "minimum": 0},
+    "objects_expected": {"type": "integer"},
+    "objects_hit": {"type": "integer"},
+    "ascending_nodes": {"type": "integer"},
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["code", "message"],
+        "properties": {
+          "code": {"type": "string"},
+          "message": {"type": "string"},
+          "line": {"type": "integer"}
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

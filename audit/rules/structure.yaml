@@ -1,0 +1,46 @@
+version: 1
+description: 树状问题册的骨架规则；改本文件即可调整验收阈值，不必改 Python 代码
+
+h1:
+  count: 1
+  pattern: '^# '
+forbidden_heading_levels: [2, 3, 4]
+forbid_horizontal_rule: true
+
+body:
+  list_only: true
+  indent_spaces: 2
+  item_pattern: '^\s*- ([A-L]\.\d+(?:\.\d+)*)\s+'
+  forbid_tables: true
+  forbid_code_fences: true
+  forbid_citation_marks: true
+  citation_pattern: '\[\d+\]'
+
+depth:
+  min: 4
+  max: 5
+nodes:
+  min: 90
+leaves:
+  min: 60
+
+numbering:
+  unique: true
+  prefix_nesting: true
+  ascending_siblings: true
+  segments_equal_level_plus_one: true
+
+question:
+  mark: '？'
+  every_line: true
+
+ascending_node:
+  keyword: '抽象'
+  allowed_level: 2
+  max_per_l1_branch: 1
+  forbid_at_leaf: true
+  min_named_objects: 2
+
+named_object:
+  rule: 删除题面中的具名对象后仍成立的问句不合格
+  enforcement: 由 specs/domains.yaml 的 objects 逐字符串命中；人工复核句式

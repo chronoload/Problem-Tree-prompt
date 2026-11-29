@@ -1,0 +1,303 @@
+version: 1
+description: 12 册树状问题册的领域规格；objects 为必须逐个命中的具名对象字符串
+books:
+  A:
+    name: 基因调控网络与网络模体
+    objects:
+    - 网络模体
+    - 前馈环
+    - 一致型
+    - 非一致型
+    - 单输入模块
+    - 负自调控
+    - 同度分布
+    - 零模型
+    - 超表征
+    - 共表达
+    - Perturb-seq
+    - CRISPRi/a
+    - Hill
+    - Bashor
+    - Cello
+    - \sigma
+    - 增强子
+    - 荧光报告
+    - G=(V,E)
+  B:
+    name: 确定性动力学、双稳与振荡
+    objects:
+    - toggle
+    - switch
+    - repressilator
+    - ssrA
+    - Hill
+    - 系数
+    - saddle-node
+    - Hopf
+    - 双稳态
+    - 滞后
+    - 零cline
+    - 拷贝数
+    - 生长率
+    - 势垒
+    - 分岔
+    - Gardner
+    - Elowitz
+    - \beta
+    - K
+    - \gamma
+    - n
+    - toggle switch
+    - Hill 系数
+  C:
+    name: 随机模型与单细胞噪声
+    objects:
+    - 化学主方程
+    - CME
+    - Gillespie
+    - SSA
+    - 线性噪声近似
+    - LNA
+    - 矩封闭
+    - 双报告基因
+    - 内在噪声
+    - 外在噪声
+    - bet-hedging
+    - 双峰
+    - 爆发式
+    - mother
+    - machine
+    - 低拷贝
+    - 反应—扩散
+    - \eta_{\rm
+    - int}^2
+    - ext}^2
+    - tau-leaping
+    - mother machine
+  D:
+    name: 代谢通量与约束型模型
+    objects:
+    - Sv=0
+    - \max
+    - c^\top
+    - v
+    - FBA
+    - MCA
+    - 控制系数
+    - 弹性系数
+    - 加和定理
+    - 化学计量矩阵
+    - ecGEM
+    - k_{\rm
+    - cat}
+    - \Delta_r
+    - G
+    - 动态
+    - dFBA
+    - FVA
+    - 生物量最大化
+    - 摄取速率
+    - Reder
+    - Kacser
+    - Heinrich
+    - v_{\min}
+    - 动态 FBA
+  E:
+    name: 控制论、闭环与介入
+    objects:
+    - 1/(1+L)
+    - 环路增益
+    - 相位裕度
+    - 比例控制
+    - 微分控制
+    - 积分控制
+    - AIFC
+    - antithetic
+    - NEC
+    - 负平衡灾难
+    - 内部模型原理
+    - in
+    - silico
+    - 闭环
+    - 光遗传
+    - IPTG
+    - aTc
+    - MPC
+    - MIMO
+    - 群体感应
+    - Killer
+    - 环
+    - Z_1
+    - Z_2
+    - in silico 闭环
+    - Killer 环
+  F:
+    name: 模块化、负载与资源竞争
+    objects:
+    - retroactivity
+    - 逆向活性
+    - 等成本线
+    - 加载扫描
+    - 绝缘器件
+    - BioBrick
+    - Registry
+    - RBS
+    - Cello
+    - 正交
+    - RNAP
+    - 正交核糖体
+    - IFFL
+    - 拟积分
+    - 质粒拷贝数
+    - 基因组整合
+    - 资源竞争
+    - 共享资源池
+    - K_d
+    - p_{\rm
+    - tot}
+    - 放大器—降解
+    - 正交 RNAP
+  G:
+    name: 底盘、最小基因组与无细胞体系
+    objects:
+    - JCVI-syn3.0
+    - '473'
+    - '149'
+    - 531,560
+    - 最小基因组
+    - cell-free
+    - PURE
+    - Φ29
+    - 脂膜
+    - 无生长稀释
+    - 能量再生
+    - 大肠杆菌
+    - 枯草芽孢杆菌
+    - 酵母
+    - 哺乳细胞
+    - 密码子偏好
+    - 应激响应
+    - Hutchison
+    - Venter
+  H:
+    name: 测量、组学与参数辨识
+    objects:
+    - RNA-seq
+    - 蛋白组
+    - 代谢组
+    - 同位素通量组
+    - 单细胞组学
+    - 空间组学
+    - mother
+    - machine
+    - CRISPRi/a
+    - RNAi
+    - 过表达库
+    - Perturb-seq
+    - 结构可辨识性
+    - profile
+    - likelihood
+    - 秩判据
+    - 贝叶斯
+    - 不确定度传播
+    - 谱系追踪
+    - 标记串扰
+    - 四元组
+    - 分段
+    - mother machine
+    - profile likelihood
+  I:
+    name: 信息论、容量与模型可信度
+    objects:
+    - I(X;Y)
+    - H(Y|X)
+    - 信道容量
+    - 互信息
+    - Blahut–Arimoto
+    - 有限采样
+    - 定向信息
+    - ATP
+    - 信息瓶颈
+    - T_{ji}
+    - \delta
+    - x
+    - 主动学习
+    - 信息增益
+    - \log\det
+    - predictability
+    - 胚胎图样
+    - 输入分布
+    - C=\max_{p(x)}I
+  J:
+    name: 进化、适应度与长期行为
+    objects:
+    - 突变—选择
+    - 选择系数
+    - 适应度景观
+    - 遗传负担
+    - 鲁棒性—可进化性
+    - ALE
+    - 定向进化
+    - 同源重复
+    - 同义重编码
+    - 自杀开关
+    - 营养依赖
+    - 逃逸突变
+    - U_{\rm
+    - circ}
+    - design
+    - for
+    - evolution
+    - 数百代
+    - 密码子
+    - s
+    - design for evolution
+  K:
+    name: DBTL、自动化与合成细胞议程
+    objects:
+    - DBTL
+    - 生物铸造厂
+    - biofoundry
+    - 液体工作站
+    - 酶标
+    - 流式
+    - 测序
+    - 主动学习
+    - 贝叶斯优化
+    - 高斯过程
+    - 采集函数
+    - GEM
+    - 虚拟细胞
+    - SynCell
+    - 预测式设计
+    - 定量合成生物学
+    - NIST
+    - 模块兼容
+    - 刘陈立
+    - 赵国屏
+    - Lee
+  L:
+    name: 级联控制、时序编码与端到端链路
+    objects:
+    - 级联
+    - 1/(1+L)
+    - 前馈
+    - 非一致型
+    - FFL
+    - 脉冲宽度编码
+    - 频率编码
+    - 光控定时开关
+    - 相位漂移
+    - 共价修饰链
+    - 等成本线
+    - MCA
+    - 规格语言
+    - Da
+    - 摇瓶
+    - 反应器
+    - 混合与梯度
+    - 负反馈
+    - 正反馈
+    - IFFL
+    - retroactivity
+    - 非一致型 FFL

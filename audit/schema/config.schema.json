@@ -1,0 +1,19 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "审核系统规则文件通用结构",
+  "description": "rules/ 与 specs/ 下每个 YAML 配置必须满足的最小契约；新增字段由各规则文件自行声明，additionalProperties 允许",
+  "type": "object",
+  "required": ["version", "description"],
+  "properties": {
+    "version": {"type": "integer", "const": 1},
+    "description": {"type": "string", "minLength": 4},
+    "words": {"type": "array", "items": {"type": "string"}},
+    "groups": {"type": "array"},
+    "books": {"type": "object"},
+    "body": {"type": "object"},
+    "numbering": {"type": "object"},
+    "question": {"type": "object"},
+    "ascending_node": {"type": "object"}
+  },
+  "additionalProperties": true
+}

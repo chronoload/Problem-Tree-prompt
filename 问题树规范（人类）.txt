@@ -1,0 +1,238 @@
+## 一、分领域分层提出问题树的思想
+
+单一的问题无法覆盖问题的全貌。零散的问题无法抓住全貌。只有用一系列互相关联，层层递进的问题，才能逐步深度的探索和发掘背后的关键要素。
+
+所以问题树通过层层嵌套，越来越细致的问题，从第一性原理出发，重新发掘和引导出那些具名概念和理论生成的最开始，最本源的问题。
+
+**怎样用好的问题组织问题树**
+
+1. 好的问题专注于，一类问题中蕴含的那些（nontrivial）非平凡对象，或者现象，它们的非平凡性质，和它们的非平凡关系，和解决它们的非平凡思路或者技术，或者给一类非平凡问题或现象，提供自然性或统一的视角的语言。
+2. 好的问题必须抛开既定理论中的已有范式和表述，扔开不重要的学术名词和无具体意义的习惯（出于纪念意义或者只是习惯），从纯粹的对象的性质，行为，对象之间的关系，出发。描述对象，不必要时，不赋予具体对象名称，而是仅仅把它表述某一类基本对象的具有特殊性质的特例。
+
+示例：“如何用随机变量推前导出n重伯努利试验结果服从的分布？”而不是“什么是二项分布?”“二项分布”是不必要的术语抽象，它完全是更基本的“n重Bernoulli试验”和“随机变量”所产生的。其实，伯努利试验应该用更基本的语言表述，这里只是示范。
+
+3. 好的问题，以及它所研究的一类对象的理论，必须用准确、适定、无歧义且逻辑相容的语言表述。必须根据研究对象的性质，建立必要的概念、符号、变量、关系和模型，并明确它们的适用范围、假设条件以及彼此之间的逻辑关系。问题树中的每一个问题，都应该能够在此前已经规定的语言和对象体系中被准确理解和研究，而不能依赖未定义的含混概念或习惯性术语，我们仅仅依靠自觉去隔绝习惯性术语或含糊概念名词的使用，是不可靠的。需要构建机械检验的NLP分析程序系统去约束和检验行文是否符合规范，应在写作前就列出习惯性术语或无表征具体意义的习惯词词典，留下来准备接入NLP分析系统做检验。
+
+   1. 在数学中，主要表现为对研究对象、关系、运算和命题进行形式化规定，使用适当的逻辑语言、数学结构和符号系统进行表述。问题树组织前的记号与备注，应当首先规定后续问题所依赖的基本对象、关系、运算、性质和约定；必要时进一步规定相应的公理、定义和形式化框架。 在数学中反映为用一阶逻辑语言和适当的形式化（反映在问题树组织前的记号与备注上），写作思路和文风可以参考`math-prose-style-router.md`.
+
+*一个替代的方式：在经验、计算、实验、数据与统计科学中，上个世纪的数学形式化语言有时候会阻碍具体的计算与表达。——这个时候我们可以选择性的使用计算机程序设计语言替代纯粹的数学语言。根据研究领域，选择合适的计算机语言表达。数学建模可以用MATLAB或Python或Jupyter，生物计算可以用R语言或Python语言，数据科学可以用R或Python等，甚至纯数学可以用Lean，Isabelle，Coq，Haskell等形式化工具表达。具体用什么语言由用户指定。并且采取的编程范式也要按具体场景比较精确和压缩的表达。具体思路可参考技能`langdriven.md`，不要走极端，自然语言，程序设计语言，形式化语言都按需采用。
+
+   2. 在经验科学中，主要表现为明确研究对象、系统边界、状态或性质、变量、观测量、操作、条件和模型之间的对应关系。对于不能直接观察的理论对象，应明确其如何通过可观测量、实验操作或其他表征被间接规定；对于实验研究，还应明确实验单位、处理、对照、测量方式、重复方式和误差来源等。
+
+   3. 在生物学中，尤其需要明确研究对象所处的层级、尺度和系统边界，以及对象之间的组成、调控、相互作用、过程和演化关系。例如需要区分分子、基因、蛋白质、细胞、组织、个体、种群和生态系统等不同层级，并明确研究的问题究竟针对对象本身的结构、状态、功能、相互作用、动力学过程还是跨层级关系。生物学概念若需要进入定量研究，还应进一步规定其可操作化的变量、指标或观测方式。
+	* 系统生物学的对象（基因、蛋白、代谢物、细胞）是物理实体，它们的“性质”往往是：
+
+	序列特异性（哪些碱基、哪些氨基酸）
+	空间构象（折叠、结合界面）
+	浓度、修饰状态、定位
+	与其他分子的相互作用（结合、催化、抑制）
+
+ 	这些性质无法脱离实体名称而纯用关系描述。你可以说“两个互相抑制的转录单元”，但你必须先定义什么是转录单元——而定义转录单元又需要 DNA、RNA 聚合酶、启动子这些实体概念。范本在实数里可以回避“Cantor 集”这个名字，但在生物学里回避“启动子”会导致描述爆炸，因为你要用“RNA 聚合酶结合的一段 DNA 序列”来替代，而这段描述本身又依赖更多实体概念。“去命名”在数学里是简化，在生物学里可能是复杂化，甚至不可能，所以我们需要在尺度上做取舍。
+
+   4. 在实验研究中，需要将理论问题进一步转化为可执行的操作和可获得的观测。应明确实验对象、处理、对照、实验条件、测量指标、测量方法、重复与随机化方式，并明确观测数据如何对应于所研究的理论性质或关系。实验设计不是理论表述的替代，而是建立理论对象与经验观测之间的对应关系。
+
+   5. 在数据科学和统计研究中，需要明确数据所表征的对象、观测单位、变量、数据生成过程以及研究目标，并区分描述、估计、预测、分类、检验、因果推断等不同任务。应明确统计量、参数、随机变量、概率模型、损失函数或其他计算对象各自所表示的内容，并明确不确定性、误差、偏差以及模型假设。显著性、置信程度、预测误差等不是研究对象本身的性质，而是对观测数据、模型或推断结果进行评价的工具。
+
+   6. 在计算科学和数学建模中，则需要明确现实对象到形式对象之间的映射：哪些现实性质被保留为状态、变量、参数或结构，哪些性质被忽略或近似，以及模型中的关系、演化规则和约束如何对应于所研究的现实过程。模型的数学一致性与模型对研究对象的适切性应当分别考察。
+
+4. 问题树应该逐层划定和展开研究范畴的对象及其外延，逐步构造并探索该范畴的理论空间。这里的“理论空间”是由研究对象、对象的性质与状态、对象之间的关系、允许发生的行为与过程、可观察或可推断的现象，以及用于表征和解释这些内容的模型所构成的结构（注意这里并不是数学上的结构，只是一个说法，不要做不必要的形式化）。应当重点关注其中非平凡的对象、性质、关系、行为、过程、现象和表征，并通过这些结构辨识不同对象之间的分野、联系、层级、等价性、依赖关系以及能够统一多个现象的共同结构。
+
+  
+示例：研究实数的非平凡子集，就有三分集（而不是Cantor集），由区间内封闭的集（而不是borel集）（注意这里就是用性质和构造描述代替历史用语的一个示范）。在实数的子集理论中，Vitali 型构造，Bernstein 型，FσFσ、GδGδ ，Lipschitz，Cantor 型，零外大小族， 马丁公理，完美集等都是我指明的在问题中不应当引入的约定俗成的记号。如果要引入约定俗成的记号或术语，用（）括号提示备注，不要堆积如山，只引入足够基础，或表述起来太长的简洁表述。
+
+一个极端但足够良好的示例,当然也有不完美的地方，比如说记号的没有逐条列表，有些地方稀疏集没有用形式化记号：
+
+```
+# $ \mathbb{R} $ 子集的结构、大小、层级与良态性：第五层聚焦（记号修正版）
+
+> 记号与约定（每条为精确公式定义；公式后中文括号仅作行文提示，不替代公式）：
+> - $ \mathcal R=(\mathbb R,+,\cdot,0,1,<) $；$ \mathbb Q:=\{p/q:p\in\mathbb Z,\ q\in\mathbb N\setminus\{0\}\} $（有理数集）；$ \mathbb N^{\mathbb N}:=\{f:f\text{ 是从 }\mathbb N\text{ 到 }\mathbb N\text{ 的函数}\} $。
+> - $ I(a,r):=\{x\in\mathbb R:a-r<x<a+r\} $，$ r>0 $（开区间）。
+> - $ \mathcal O:=\{A\subseteq\mathbb R:\exists J\,\exists(a_j,r_j)_{j\in J}\,[A=\bigcup_{j\in J}I(a_j,r_j)]\} $（开区间任意并族）。
+> - $ \mathcal C:=\{A\subseteq\mathbb R:\mathbb R\setminus A\in\mathcal O\} $（$ \mathcal O $ 的补族）。
+> - $ A':=\{x\in\mathbb R:\forall r>0\,\exists y\,[y\in A\wedge y\neq x\wedge y\in I(x,r)]\} $（极限点集）；$ \operatorname{Isol}(A):=A\setminus A' $（孤立点集）。
+> - $ A^{(0)}:=A $，$ A^{(\alpha+1)}:=(A^{(\alpha)})' $，$ A^{(\lambda)}:=\bigcap_{\beta<\lambda}A^{(\beta)} $（导集超限迭代），$ \lambda $ 为极限序数；$ \alpha(A):=\min\{\alpha:A^{(\alpha+1)}=A^{(\alpha)}\} $（稳定序数，由 A.1.2.1 保证存在且 $ <\omega_1 $）。
+> - $ m^*(A):=\inf\{\sum_{n\in\mathbb N}|I(a_n,r_n)|:A\subseteq\bigcup_{n\in\mathbb N}I(a_n,r_n)\} $（外大小），$ |I(a,r)|:=2r $。
+> - $ \mathrm{Small}(A):\equiv\forall a\,\forall r>0\,\exists b\,\exists s>0\,[I(b,s)\subseteq I(a,r)\wedge I(b,s)\cap A=\varnothing] $（稀疏）。
+> - $ \mathrm{CountSmall}(A):\equiv\exists(A_n)_{n\in\mathbb N}\,[A=\bigcup_{n\in\mathbb N}A_n\wedge\forall n\,\mathrm{Small}(A_n)] $（可数稀疏并）。
+> - $ \mathrm{Dense}(A):\equiv\forall a\,\forall r>0\,\exists x\,[x\in A\cap I(a,r)] $（稠密）；$ \mathrm{Separable}:\equiv\exists D\subseteq\mathbb R\,[\mathrm{Dense}(D)\wedge D\text{ 可数}] $（可分）。
+> - $ \mathrm{Perfect}(A):\equiv A\neq\varnothing\wedge A'=A $（非空无孤立点）。
+> - $ \mathrm{Add}(A):\equiv\forall E\subseteq\mathbb R\,[m^*(E)=m^*(E\cap A)+m^*(E\setminus A)] $（外大小对分割可加）。
+> - $ \mathrm{Shift}_r(A):=\{x+r:x\in A\} $（平移）；$ A\triangle B:=(A\setminus B)\cup(B\setminus A) $（对称差）。
+> - $ \mathrm{Cont}(f):\equiv\forall A\in\mathcal O\,[f^{-1}(A)\in\mathcal O] $（连续）；$ \mathrm{UnifCont}(f):\equiv\forall\varepsilon>0\,\exists\delta>0\,\forall x,y\,[|x-y|<\delta\to|f(x)-f(y)|<\varepsilon] $（一致连续）；$ \mathrm{Lip}(f):\equiv\exists L\,\forall x,y\,[|f(x)-f(y)|\le L|x-y|] $（距离受常数控制）；$ \mathrm{BiLip}(f):\equiv\mathrm{Lip}(f)\wedge\exists c>0\,\forall x,y\,[c|x-y|\le|f(x)-f(y)|] $（双向距离受常数控制）。
+> - $ \mathcal O_0:=\mathcal O $，$ \mathcal C_\alpha:=\{A:\mathbb R\setminus A\in\mathcal O_\alpha\} $，$ \mathcal O_{\alpha+1}:=\{\bigcup_{n\in\mathbb N}A_n:\forall n\,A_n\in\mathcal C_\alpha\} $，$ \mathcal O_\lambda:=\bigcup_{\beta<\lambda}\mathcal O_\beta $（多秩族超限递归），$ \lambda $ 为极限序数；$ \mathcal D:=\bigcup_{\alpha<\omega_1}\mathcal O_\alpha $（最小可描述族）。
+> - 对 $ A\in\mathcal D $，$ \mathrm{rank}(A):=\min\{\alpha<\omega_1:A\in\mathcal O_\alpha\cup\mathcal C_\alpha\} $（秩）。
+> - $ \mathcal N:=\{A\subseteq\mathbb R:m^*(A)=0\} $（外大小为零族）；$ \mathcal I:=\{A\subseteq\mathbb R:\mathrm{CountSmall}(A)\} $（可数稀疏并族）。
+> - $ \mathrm{Ideal}(\mathcal J):\equiv\varnothing\in\mathcal J\wedge\forall A,B\,[A\in\mathcal J\wedge B\subseteq A\to B\in\mathcal J]\wedge\forall(A_n)_{n\in\mathbb N}\,[\forall n\,A_n\in\mathcal J\to\bigcup_{n\in\mathbb N}A_n\in\mathcal J] $（$ \sigma $-理想）。
+> - 对 $ \mathcal J\in\{\mathcal N,\mathcal I\} $，$ [A]_{\mathcal J}:=\{B\subseteq\mathbb R:A\triangle B\in\mathcal J\} $，$ \mathcal P(\mathbb R)/\mathcal J:=\{[A]_{\mathcal J}:A\subseteq\mathbb R\} $；$ [A]_{\mathcal J}\vee[B]_{\mathcal J}:=[A\cup B]_{\mathcal J} $，$ \neg[A]_{\mathcal J}:=[\mathbb R\setminus A]_{\mathcal J} $，$ [A]_{\mathcal J}\le[B]_{\mathcal J}:\equiv A\setminus B\in\mathcal J $（商结构）。
+> - $ \mathrm{SigmaComplete}(\mathcal J):\equiv\forall(A_n)_{n\in\mathbb N}\,\exists A\,[\forall n\,[A_n]_{\mathcal J}\le[A]_{\mathcal J}\wedge\forall B\,[\forall n\,[A_n]_{\mathcal J}\le[B]_{\mathcal J}\to[A]_{\mathcal J}\le[B]_{\mathcal J}]] $（商代数的 $ \sigma $-完备性；在 $ \mathcal J $ 为 $ \sigma $-理想时由 $ A=\bigcup_n A_n $ 实现）。
+> - 对 $ \mathcal J\in\{\mathcal N,\mathcal I\} $，$ \mathrm{add}(\mathcal J):=\min\{|F|:F\subseteq\mathcal J\wedge\bigcup F\notin\mathcal J\} $；$ \mathrm{cov}(\mathcal J):=\min\{|F|:F\subseteq\mathcal J\wedge\bigcup F=\mathbb R\} $；$ \mathrm{non}(\mathcal J):=\min\{|A|:A\subseteq\mathbb R\wedge A\notin\mathcal J\} $；$ \mathrm{cof}(\mathcal J):=\min\{|F|:F\subseteq\mathcal J\wedge\forall A\in\mathcal J\,\exists B\in F\,[A\subseteq B]\} $，最小值在 $ \mathrm{AC} $ 下取基数（基数不变量）。
+> - $ \mathcal H^s_\delta(A):=\inf\{\sum_i(\operatorname{diam}U_i)^s:A\subseteq\bigcup_i U_i,\ \operatorname{diam}U_i\le\delta\} $，$ \mathcal H^s(A):=\lim_{\delta\downarrow0}\mathcal H^s_\delta(A) $（$ s $-维外大小）；$ \dim_H(A):=\inf\{s:\mathcal H^s(A)=0\} $（尺度指数）。
+> - $ \overline{\dim}_B(A):=\limsup_{\delta\downarrow0}\frac{\log N_\delta(A)}{-\log\delta} $，$ N_\delta(A):= $ 覆盖 $ A $ 所需的直径 $ \le\delta $ 的区间最少个数（等长区间覆盖指数）。
+> - $ \mathrm{OSC}(f_1,\dots,f_k):\equiv\exists O\in\mathcal O\,[O\neq\varnothing\wedge\forall i\,f_i(O)\subseteq O\wedge\forall i\neq j\,[f_i(O)\cap f_j(O)=\varnothing]] $，其中 $ f_i(x)=r_ix+t_i $，$ r_i\in(0,1) $（开集条件）。
+> - $ \mathrm{Tree}(T):\equiv T\subseteq\bigcup_{n\in\mathbb N}(\mathbb N^n\times\mathbb N^n)\wedge\forall(s,t)\in T\,\forall m\le n\,[(s\!\upharpoonright\! m,t\!\upharpoonright\! m)\in T] $（树）；$ p[T]:=\{x\in\mathbb R:\exists y\in\mathbb N^{\mathbb N}\,\forall n\,[(x\!\upharpoonright\! n,y\!\upharpoonright\! n)\in T]\} $（树的投影）。
+> - $ \mathrm{Proj}(F):=\{x\in\mathbb R:\exists y\in\mathbb N^{\mathbb N}\,[(x,y)\in F]\} $，$ F\subseteq\mathbb R\times\mathbb N^{\mathbb N} $ 闭（投影）。
+> - $ \mathrm{Game}(A):\equiv $ 两个玩家轮流选 $ n_k\in\mathbb N $，产生的 $ x=(n_k)\in\mathbb N^{\mathbb N} $ 属于 $ A $ 则玩家 I 胜（无限博弈）；$ \mathrm{Det}(A):\equiv\mathrm{Game}(A) $ 有一方有必胜策略。
+> - $ \mathrm{Constructible}:\equiv $ 所有集合属于最小可构造模型 $ L $（可构造宇宙，用 $ V=L $ 缩写）。
+> - $ \mathrm{ccc}(\mathcal J):\equiv\forall F\subseteq\mathcal P(\mathbb R)/\mathcal J\,[\forall A,B\in F\,[A\neq B\to A\wedge B=0]\to F\text{ 至多可数}] $（可数链条件）。
+> - 可数并/交写 $ \bigcup_{n\in\mathbb N} $、$ \bigcap_{n\in\mathbb N} $；$ \mathfrak c:=2^{\aleph_0} $；$ \mathrm{AC},\mathrm{DC},\mathrm{AC}_\omega $ 按需声明。
+
+- A.1 如何仅用 $ I(a,r) $、$ \bigcup_{n\in\mathbb N} $、$ \bigcap_{n\in\mathbb N} $、$ \mathbb R\setminus\cdot $ 与 $ A' $ 生成 $ \mathbb R $ 子集的基本结构族？
+  - A.1.1 如何用 $ \mathcal O $ 生成对任意并、有限交封闭的族，并判定取补封闭性？
+    - A.1.1.1 如何证明 $ \mathcal O $ 对任意并、有限交封闭，并给出 $ A\in\mathcal O\wedge\mathbb R\setminus A\notin\mathcal O $ 的具体 $ A $？
+    - A.1.1.2 如何由 $ \mathcal O $ 取补生成 $ \mathcal C $，证明其任意交、有限并封闭，再用取补与 $ \bigcup_{n\in\mathbb N} $ 迭代生成 $ \mathcal O_\alpha,\mathcal C_\alpha $？
+      - A.1.1.2.1 如何证明 $ \alpha<\beta\to\mathcal O_\alpha\subseteq\mathcal O_\beta $ 且 $ \mathcal O_\alpha\subseteq\mathcal C_{\alpha+1} $，并验证极限层定义与后继层相容？
+      - A.1.1.2.2 如何证明 $ \mathcal D=\bigcup_{\alpha<\omega_1}\mathcal O_\alpha $ 对 $ \bigcup_{n\in\mathbb N} $、$ \bigcap_{n\in\mathbb N} $、$ \mathbb R\setminus\cdot $ 封闭？
+      - A.1.1.2.3 如何构造 $ A\in\mathcal O_{\alpha+1}\setminus\mathcal O_\alpha $ 以证明层级严格，并构造 $ U\subseteq\mathbb N^{\mathbb N}\times\mathbb R $ 使 $ \forall A\in\mathcal O_\alpha\,\exists e\,[A=U_e] $ 且 $ D=\{x:(x,x)\notin U\}\notin\mathcal O_\alpha $？
+      - A.1.1.2.4 如何在 $ \mathrm{DC} $ 下证明每个 $ A\in\mathcal D $ 的 $ \mathrm{rank}(A) $ 良定义且 $ \mathrm{rank}(A)<\omega_1 $，并讨论无 $ \mathrm{DC} $ 时 $ \mathrm{rank} $ 是否仍为函数？
+    - A.1.1.3 如何判定 $ \mathcal O_\alpha,\mathcal C_\alpha $ 对 $ \bigcup_{n\in\mathbb N} $、$ \bigcap_{n\in\mathbb N} $、$ \mathbb R\setminus\cdot $、连续映射像的封闭边界？
+  - A.1.2 如何用 $ A' $、$ \operatorname{Isol}(A) $ 与 $ A^{(\alpha)} $ 把 $ \mathcal C $ 中集合的孤立部分与无孤立点部分分离？
+    - A.1.2.1 如何证明 $ \exists\alpha<\omega_1\,[A^{(\alpha+1)}=A^{(\alpha)}] $？
+      - A.1.2.1.1 如何用“若 $ A^{(\alpha+1)}\neq A^{(\alpha)} $ 则存在 $ I(a,r) $ 使 $ I(a,r)\cap A^{(\alpha)}\neq\varnothing\wedge I(a,r)\cap A^{(\alpha+1)}=\varnothing $”构造严格递减开区间族，并从 $ \mathrm{Separable} $ 导出矛盾？
+      - A.1.2.1.2 如何构造 $ \alpha(A)=n $ 对每个有限 $ n $ 与 $ \alpha(A)=\omega $ 的具体例子，并证明稳定序数可任意大可数？
+      - A.1.2.1.3 如何证明 $ A^{(\alpha(A))} $ 无孤立点或为空，并把闭集 $ A $ 写成 $ \bigcup_{\beta<\alpha(A)}\operatorname{Isol}(A^{(\beta)})\cup A^{(\alpha(A))} $？
+      - A.1.2.1.4 如何说明在 $ \mathbb R $ 中不可能有 $ \alpha(A)=\omega_1 $，即 $ \mathrm{Separable} $ 如何阻止 $ \omega_1 $ 长严格递减链？
+    - A.1.2.2 如何用超限递归把闭集 $ A $ 分解为 $ \bigcup_{\beta<\alpha}\operatorname{Isol}(A^{(\beta)}) $ 与 $ A^{(\alpha)} $，并判定后者的基数与结构？
+    - A.1.2.3 如何用序列收敛刻画有界且属于 $ \mathcal C $ 的子集，并比较有界、属于 $ \mathcal C $、有限子覆盖、完备距离等条件？
+  - A.1.3 如何用 $ \mathrm{Dense}(A) $ 与 $ \mathrm{Small}(A) $ 定义两类小性，并构造彼此不蕴含的例子？
+    - A.1.3.1 如何证明可数个稀疏集之并**不等于** $ \mathbb R $，并构造该并可以稠密的例子？
+      - A.1.3.1.1 如何从每个开区间含避开 $ A_n $ 的子区间出发，用逐次嵌套开区间与 $ \mathbb R $ 的完备性选出避开所有 $ A_n $ 的点？
+      - A.1.3.1.2 如何证明该嵌套选择只用到 $ \mathrm{AC}_\omega $，并讨论在无 $ \mathrm{AC}_\omega $ 时结论是否失效？
+      - A.1.3.1.3 如何把 $ \mathrm{Small} $ 替换为 $ m^*=0 $ 并检验可数并是否仍为零，从而区分 $ \mathrm{Small} $ 与 $ m^*=0 $ 对可数并的封闭性差异？
+      - A.1.3.1.4 如何构造可数个 $ \mathrm{Small} $ 集之并仍 $ \mathrm{Small} $ 的例子，并对照可数个 $ m^*=0 $ 集之并 $ m^*=0 $ 的证明？
+    - A.1.3.2 如何构造满足 $ \mathrm{Dense}(A) $、$ \mathrm{Small}(A) $、$ \mathrm{CountSmall}(A) $、$ \neg\mathrm{CountSmall}(A) $、$ m^*(A)=0 $ 各条且彼此不蕴含的子集？
+    - A.1.3.3 如何从 $ \mathcal R $ 的完备性证明可数个稠密开集之交仍稠密，并导出 $ \mathbb R $ 不能写成可数个稀疏集之并？
+  - A.1.4 如何用连续映射、距离受常数控制的映射与嵌入比较子集形态？
+    - A.1.4.1 如何用 $ \mathrm{Cont}(f) $ 定义连续，并证明它与 $ \varepsilon $-$ \delta $ 定义等价？
+    - A.1.4.2 如何判定哪些子集形态在连续双射、$ \mathrm{BiLip} $ 双射、$ \mathrm{UnifCont} $ 双射下不变？
+    - A.1.4.3 如何把有界且属于 $ \mathcal C $、$ \mathrm{Perfect}(A)\wedge A\in\mathcal C $、任意两点可被互不相交开区间分离等形态归约到标准模型？
+- A.2 如何用 $ m^* $ 生成大小概念，并区分 $ \mathrm{Add}(A) $ 成立与不成立的子集？
+  - A.2.1 如何用 $ \mathrm{Add}(A) $ 定义可加族，并研究其单调性、平移不变性与可数次可加性？
+    - A.2.1.1 如何证明 $ m^*(\bigcup_{n\in\mathbb N}A_n)\le\sum_{n\in\mathbb N}m^*(A_n) $，并给出等号成立与不成立的条件？
+      - A.2.1.1.1 如何用对每个 $ A_n $ 取总长不超过 $ m^*(A_n)+\varepsilon/2^n $ 的开区间覆盖再取并证明次可加，并显式写出误差求和？
+      - A.2.1.1.2 如何构造 $ m^*(A\cup B)<m^*(A)+m^*(B) $ 的例子，并说明当 $ A,B $ 都满足 $ \mathrm{Add} $ 时等号何时必然成立？
+      - A.2.1.1.3 如何证明可加族对 $ \bigcap_{n\in\mathbb N} $ 封闭时需用两侧 $ m^* $ 之差，并写出减法所需的 $ m^*(A)<\infty $ 条件？
+      - A.2.1.1.4 如何在 $ m^*(A)=\infty $ 时避免 $ \infty-\infty $，并给出等价表述 $ \forall E\,[m^*(E)<\infty\to m^*(E)=m^*(E\cap A)+m^*(E\setminus A)] $？
+    - A.2.1.2 如何用 $ \mathrm{Add}(A) $ 筛出可加族，并证明其对取补与可数并封闭？
+    - A.2.1.3 如何证明该可加族包含开区间、$ A\in\mathcal C $ 的有界集、可数集，并对可数交、差、可数并封闭？
+  - A.2.2 如何构造 $ m^*(A)=0 $ 但不可数、稠密、$ \mathrm{Perfect}(A)\wedge A\in\mathcal C $、$ \neg\mathrm{CountSmall}(A) $ 等不同组合的子集？
+    - A.2.2.1 如何由 $ [0,1] $ 反复去掉每个剩余区间中间三分之一生成 $ C $，用三进制只取 $ 0,2 $ 刻画，并计算 $ m^*(C)=0 $ 与 $ |C|=2^{\aleph_0} $？
+      - A.2.2.1.1 如何把 $ C $ 写成 $ \bigcap_{n\in\mathbb N}C_n $，其中 $ C_n $ 为 $ 2^n $ 个长度 $ 3^{-n} $ 闭区间之并，并证明 $ m^*(C_n)=(2/3)^n\to0 $？
+      - A.2.2.1.2 如何用三进制展开定义满射 $ \{0,2\}^{\mathbb N}\to C $，并证明它除可数端点外是双射，从而 $ |C|=2^{\aleph_0} $？
+      - A.2.2.1.3 如何证明 $ C $ 无孤立点，并说明端点处的三进制歧义如何不影响结论？
+      - A.2.2.1.4 如何证明 $ C $ 是 $ f_0(x)=x/3 $、$ f_1(x)=x/3+2/3 $ 的唯一非空紧不变集，并由此推出其自相似性与 $ \dim_H(C)=\log2/\log3 $？
+    - A.2.2.2 如何调整每次去掉开区间长度构造外大小为零但稠密、或外大小为正但稀疏的子集？
+    - A.2.2.3 如何构造外大小为零但不能写成可数个稀疏集之并、以及可数稀疏并但外大小为正的子集？
+  - A.2.3 如何构造使外大小对分割不可加的子集，并分离等价类选择、良序选择与可数选择的作用？
+    - A.2.3.1 如何用 $ x\sim y\leftrightarrow x-y\in\mathbb Q $ 的等价类与选择函数选出每类一个代表，并证明所得 $ A $ 满足 $ \exists E\,[m^*(E)<m^*(E\cap A)+m^*(E\setminus A)] $？
+      - A.2.3.1.1 如何证明 $ [0,1]\subseteq\bigcup_{q\in\mathbb Q\cap[-1,1]}\mathrm{Shift}_q(A) $，并用 $ m^* $ 的次可加与平移不变导出矛盾若 $ A $ 满足 $ \mathrm{Add} $？
+      - A.2.3.1.2 如何只用有理平移说明矛盾只依赖从 $ \mathbb R/\mathbb Q $ 选代表这一步，并指出该步不可由 $ \mathrm{DC} $ 推出？
+      - A.2.3.1.3 如何在附加所有实数子集满足 $ \mathrm{Add} $ 的模型中检验该构造失败，并说明失败点恰在等价类选择？
+      - A.2.3.1.4 如何把有理平移替换为任意可数子群平移并检验是否仍产生 $ \neg\mathrm{Add} $ 集，从而区分 $ \mathbb Q $ 的特殊性？
+    - A.2.3.2 如何用良序枚举所有 $ \mathrm{Perfect}(B)\wedge B\in\mathcal C $ 的 $ B $ 及其补，超限递归选点同时击中每个这样的 $ B $ 及其补，并产生 $ \neg\exists B\,[B\subseteq A\wedge\mathrm{Perfect}(B)\wedge B\in\mathcal C] $ 或 $ \neg\mathrm{Add}(A) $ 的子集？
+    - A.2.3.3 在仅假设 $ \mathrm{DC} $ 或附加 $ \mathrm{Det}(A) $ 对所有 $ A\subseteq\mathbb N^{\mathbb N} $ 成立时，哪些 $ \neg\mathrm{Add} $ 构造失效，哪些良态性恢复？
+  - A.2.4 如何用 $ \mathcal O $、$ \mathcal C $、有界且属于 $ \mathcal C $ 的集从内外逼近可加集，并控制误差？
+    - A.2.4.1 如何从 $ m^* $ 定义导出对任意正误差存在总长不超过外大小加误差的可数开区间覆盖，并进一步得到 $ \mathcal O $、$ \bigcap_{n\in\mathbb N}\mathcal O $ 逼近？
+    - A.2.4.2 如何用补集和有界且属于 $ \mathcal C $ 的集内逼近得到 $ \bigcup_{n\in\mathbb N}\mathcal C $、有界 $ \mathcal C $ 逼近，并比较 $ m^*(A)<\infty $ 与 $ m^*(A)=\infty $？
+  - A.2.5 如何把 $ \mathcal N $ 与 $ \mathcal I $ 抽象为 $ \sigma $-理想，并研究 $ \mathcal P(\mathbb R)/\mathcal N $ 与 $ \mathcal P(\mathbb R)/\mathcal I $ 的不变量？
+    - A.2.5.1 $ \mathrm{Ideal}(\mathcal N) $ 与 $ \mathrm{Ideal}(\mathcal I) $ 成立吗？对 $ \bigcap_{n\in\mathbb N} $、$ \mathbb R\setminus\cdot $、连续映射像如何？
+      - A.2.5.1.1 如何证明 $ \mathcal N $ 与 $ \mathcal I $ 都对 $ \bigcup_{n\in\mathbb N} $、$ \subseteq $ 封闭且含所有单点集，从而 $ \mathrm{Ideal}(\mathcal N) $ 与 $ \mathrm{Ideal}(\mathcal I) $ 成立？
+      - A.2.5.1.2 如何构造 $ A\in\mathcal N\setminus\mathcal I $ 与 $ B\in\mathcal I\setminus\mathcal N $ 以证明两者互不包含？
+      - A.2.5.1.3 如何证明 $ \mathcal N $ 对连续映射像不封闭，并讨论 $ \mathcal I $ 是否对连续映射像封闭？
+      - A.2.5.1.4 如何证明 $ \mathcal N\cap\mathcal I $ 满足 $ \mathrm{Ideal} $ 且严格包含于两者，并构造 $ \mathcal N\cap\mathcal I $ 中不属于任何更小自然小族的集？
+    - A.2.5.2 $ \mathcal N $ 与 $ \mathcal I $ 何时互不包含，如何构造分别属于 $ \mathcal N\setminus\mathcal I $、$ \mathcal I\setminus\mathcal N $、$ \mathcal N\cap\mathcal I $ 的子集？
+    - A.2.5.3 如何用 $ [A]_{\mathcal N}\le[B]_{\mathcal N}:\equiv A\setminus B\in\mathcal N $、$ \vee $、$ \neg $ 比较 $ \mathcal P(\mathbb R)/\mathcal N $ 与 $ \mathcal P(\mathbb R)/\mathcal I $ 的结构？
+      - A.2.5.3.1 如何证明 $ \le $ 良定义且与代表元选取无关，并证明 $ \mathrm{SigmaComplete}(\mathcal N) $ 与 $ \mathrm{SigmaComplete}(\mathcal I) $ 成立？
+      - A.2.5.3.2 如何用 $ \mathrm{add},\mathrm{cov},\mathrm{non},\mathrm{cof} $ 比较 $ \mathcal N $ 与 $ \mathcal I $，并证明 $ \mathrm{add}(\mathcal N)\le\mathrm{cov}(\mathcal N) $ 等基本不等式？
+      - A.2.5.3.3 如何构造从 $ \mathcal P(\mathbb R)/\mathcal N $ 到 $ \mathcal P(\mathbb R)/\mathcal I $ 的保序映射或证明不存在这样的映射，以区分两个商结构的形状？
+      - A.2.5.3.4 如何在附加 $ \mathrm{add}(\mathcal N)=\mathrm{cov}(\mathcal N)=\mathrm{non}(\mathcal N)=\mathrm{cof}(\mathcal N)=\aleph_1 $ 或 $ =\mathfrak c $ 的模型中检验四个不变量的取值，并说明它们如何刻画商结构的稠密性与链条件？
+- A.3 如何从 $ \mathcal O $ 出发，用取补与 $ \bigcup_{n\in\mathbb N} $ 的最小封闭族建立 $ \mathcal D $ 层级，并用连续映射像与投影扩展层级？
+  - A.3.1 如何用取补与 $ \bigcup_{n\in\mathbb N} $ 的最小封闭族定义 $ \mathcal D $，并建立 $ \mathrm{rank} $ 层级？
+    - A.3.1.1 如何定义 $ \mathcal O_0=\mathcal O $、$ \mathcal O_{\alpha+1} $ 为 $ \mathcal C_\alpha $ 元素的可数并、$ \mathcal O_\lambda=\bigcup_{\beta<\lambda}\mathcal O_\beta $，并证明 $ \alpha<\beta\to\mathcal O_\alpha\subseteq\mathcal O_\beta $？
+    - A.3.1.2 如何构造普适 $ \mathcal O $/$ \mathcal C $ 族并用对角化证明 $ \mathrm{rank} $ 层级不塌缩？
+      - A.3.1.2.1 如何构造 $ U\subseteq\mathbb N^{\mathbb N}\times\mathbb R $ 使 $ \forall A\in\mathcal O\,\exists e\,[A=U_e] $，并验证 $ U $ 属于乘积空间第 0 层对应族？
+      - A.3.1.2.2 如何用 $ D=\{x:(x,x)\notin U\} $ 型对角化证明 $ D\notin\mathcal O $，并推广到 $ \mathcal O_{\alpha+1}\setminus\mathcal O_\alpha $？
+      - A.3.1.2.3 如何证明对角化只需 $ \mathrm{AC}_\omega $，并讨论无选择时普适集是否仍存在？
+      - A.3.1.2.4 如何把层级严格加强为每层都有不属于前层且不属于后层补的集，从而排除层级跳跃？
+    - A.3.1.3 如何证明 $ \mathcal D $ 对 $ \bigcup_{n\in\mathbb N} $、$ \bigcap_{n\in\mathbb N} $、取补封闭，并包含所有有界且属于 $ \mathcal C $ 的集、可数并、可数交？
+  - A.3.2 如何用连续映射像与投影扩展 $ \mathcal D $，并证明连续像族对可数并交、连续像封闭？
+    - A.3.2.1 如何把连续像族定义为 $ \{f(A):\mathrm{Cont}(f)\} $ 或 $ \mathrm{Proj}(F) $，并证明两种定义等价？
+    - A.3.2.2 如何用 $ \mathrm{Tree}(T) $ 与 $ p[T] $ 及 $ \bigcup_{n\in\mathbb N} $、$ \bigcap_{n\in\mathbb N} $ 刻画连续像族，并证明 $ \mathcal D $ 是连续像族与其余连续像族之交？
+    - A.3.2.3 如何用普适连续像集证明存在非 $ \mathcal D $ 的连续像集，并建立投影层级？
+  - A.3.3 如何用连续归约、序与同构比较子集描述复杂度？
+    - A.3.3.1 如何定义 $ A\le_c B:\equiv\exists f\,[\mathrm{Cont}(f)\wedge A=f^{-1}(B)] $ 与序，并证明 $ \mathcal D $ 在该序下的基本性质？
+    - A.3.3.2 如何用具有可数基的完备可分距离空间与连续双射把 $ \mathbb R $ 子集分类归约到普适空间？
+    - A.3.3.3 如何用 $ \mathrm{rank} $、$ \mathrm{Tree}(T) $、$ \mathrm{Det}(A) $ 刻画 $ \mathcal D $ 中的典范复杂度？
+- A.4 如何用 $ \mathcal C $ 集分解、区间嵌套与良序构造 $ \mathrm{Perfect}(B)\wedge B\in\mathcal C $ 的子集，并比较可数、$ 2^{\aleph_0} $ 与中间基数？
+  - A.4.1 如何从 $ \mathcal C $ 集分解与区间嵌套构造 $ \mathrm{Perfect}(B)\wedge B\in\mathcal C $，并证明 $ |B|=2^{\aleph_0} $？
+    - A.4.1.1 如何用 $ \mathcal C $ 集的无孤立点部分非空与二分区间 $ [a,(a+b)/2] $、$ [(a+b)/2,b] $ 反复选出嵌套区间族，并保证每个分支最终落在 $ B $ 中？
+    - A.4.1.2 如何把嵌套区间族对应到 $ \{0,1\}^{\mathbb N} $，并证明不同分支给出不同点，从而构造单射 $ \{0,1\}^{\mathbb N}\to B $？
+    - A.4.1.3 如何证明构造只用到 $ \mathrm{DC} $，并讨论无 $ \mathrm{DC} $ 时无限嵌套区间必有交是否仍给出足够多的点？
+    - A.4.1.4 如何把二分替换为按任意可数稠密子集分点并检验结论是否仍给出 $ 2^{\aleph_0} $ 个点？
+  - A.4.2 哪些 $ \mathcal D $ 中的集必含这种 $ B $，哪些可至多可数，连续像集的必含这种 $ B $ 定理如何证明？
+  - A.4.3 如何用良序与超限递归构造不含这种 $ B $ 的不可数集，并讨论选择原则的作用？
+  - A.4.4 如何比较可数、$ 2^{\aleph_0} $ 与中间基数在实数子集中的可实现性，连续统假设如何影响分类？
+- A.5 如何分别定义 $ \mathrm{Add}(A) $、$ \neg\mathrm{CountSmall}(A) $、$ \exists B\,[B\subseteq A\wedge\mathrm{Perfect}(B)\wedge B\in\mathcal C] $ 三类良态性，并研究选择原则对良态性图景的影响？
+  - A.5.1 如何证明 $ \mathcal O $、$ \mathcal C $、$ \mathcal D $ 分别满足三类良态性，并判定哪些族可能失效？
+  - A.5.2 如何构造满足一类良态性但不满足另一类的子集？
+  - A.5.3 在附加可数个稠密开集之交非空、$ \forall A\subseteq\mathbb N^{\mathbb N}\,\mathrm{Det}(A) $、$ \mathrm{Constructible} $ 等原则时，三类良态性的失效例子如何改变？
+    - A.5.3.1 如何证明可数个稠密开集之交非空与 $ \mathbb R\notin\mathcal I $ 相容，并构造在该原则下仍 $ \neg\mathrm{Add} $ 的集？
+    - A.5.3.2 如何证明 $ \forall A\subseteq\mathbb N^{\mathbb N}\,\mathrm{Det}(A) $ 推出所有实数子集满足 $ \mathrm{Add} $ 与 $ \neg\mathrm{CountSmall} $ 的良态性，并指出它不推出含非空完美子集的失败情形？
+    - A.5.3.3 如何在 $ \mathrm{Constructible} $ 中构造一个满足 $ \mathrm{Add} $ 但不含非空完美子集的集，并说明这正是三类良态性彼此独立的关键例子？
+    - A.5.3.4 如何用 $ \mathrm{add},\mathrm{cov},\mathrm{non},\mathrm{cof} $ 比较三类良态性失效例子的大小，并给出它们对应的基数不变量？
+  - A.5.4 如何用 $ \mathcal P(\mathbb R)/\mathcal N $ 与 $ \mathcal P(\mathbb R)/\mathcal I $ 的结构比较 $ \mathcal N $ 与 $ \mathcal I $？
+    - A.5.4.1 如何证明 $ \mathrm{SigmaComplete}(\mathcal N) $ 与 $ \mathrm{SigmaComplete}(\mathcal I) $ 成立，并比较它们的饱和性？
+    - A.5.4.2 如何用 $ \mathrm{add}(\mathcal N),\mathrm{cov}(\mathcal N),\mathrm{non}(\mathcal N),\mathrm{cof}(\mathcal N) $ 与 $ \mathcal I $ 的对应四个量刻画两个商结构的稠密子集最小大小与链条件差异？
+    - A.5.4.3 如何构造 $ \mathcal P(\mathbb R)/\mathcal N $ 到 $ \mathcal P(\mathbb R)/\mathcal I $ 的保序嵌入或证明不存在，以区分两个商结构的形状？
+    - A.5.4.4 如何在附加 $ \mathrm{add}(\mathcal N)=\mathrm{cov}(\mathcal N)=\mathrm{non}(\mathcal N)=\mathrm{cof}(\mathcal N)=\aleph_1 $ 或 $ =\mathfrak c $ 的模型中检验四个不变量的取值，并说明它们如何刻画商结构的稠密性与饱和性？
+- A.6 如何用覆盖区间直径幂次和下确界与有限个按比例缩小映射的迭代生成分形型子集，并比较尺度指数、$ m^* $ 与形态？
+  - A.6.1 如何用 $ \mathcal H^s $ 定义 $ \dim_H $，并证明反复去掉中间三分之一所得 $ C $ 满足 $ \dim_H(C)=\log2/\log3 $？
+    - A.6.1.1 如何用 $ C_n $ 的 $ 2^n $ 个长度 $ 3^{-n} $ 区间给出 $ \mathcal H^s(C)\le\liminf 2^n3^{-ns} $，并导出 $ s>\log2/\log3 $ 时 $ \mathcal H^s(C)=0 $？
+    - A.6.1.2 如何用质量分布原理给每个 $ C_n $ 的区间赋质量 $ 2^{-n} $ 证明 $ s<\log2/\log3 $ 时 $ \mathcal H^s(C)>0 $，并写出所需的一致质量下界估计？
+    - A.6.1.3 如何证明 $ s=\log2/\log3 $ 时 $ \mathcal H^s(C) $ 有限且为正，并讨论临界指数处有限正与零或无穷的区分需要额外论证？
+    - A.6.1.4 如何把质量分布原理推广到任意按比例缩小并平移映射族，并给出 $ \mathrm{OSC} $ 如何保证质量下界估计中的常数一致？
+  - A.6.2 如何用有限个按固定比例缩小的映射及其 $ \mathrm{OSC} $ 计算自相似极限集的 $ \dim_H $，并构造 $ m^*=0 $ 但 $ \dim_H $ 任意接近 $ 1 $、或 $ m^*>0 $ 但 $ \dim_H<1 $ 的子集？
+    - A.6.2.1 如何证明相似维数 $ s $ 满足 $ \sum_{i\le k}r_i^s=1 $，并在等比例 $ r_i=r $ 时给出 $ s=\log k/\log(1/r) $？
+    - A.6.2.2 如何构造 $ r_i $ 递减使 $ s\to1 $ 但每步去掉区间总长仍趋于 $ 1 $，从而 $ m^*(K)=0 $ 而 $ \dim_H(K)\to1 $？
+    - A.6.2.3 如何构造 $ m^*(K)>0 $ 且 $ \mathrm{OSC} $ 成立的自相似集，并说明此时必有 $ \dim_H(K)=1 $？
+    - A.6.2.4 如何证明在 $ \mathrm{OSC} $ 下 $ \dim_H(K)=s $ 且 $ 0<\mathcal H^s(K)<\infty $，并讨论 $ \mathrm{OSC} $ 失效时维数可能严格小于相似维数的例子？
+  - A.6.3 如何比较 $ \dim_H $、$ \overline{\dim}_B $ 与 $ m^* $，并用 $ \mathrm{BiLip} $ 双向嵌入分类反复去掉中间开区间所得极限集？
+- A.7 如何把 $ \mathbb R $ 子集的结构、层级、大小与良态性推广到由可数基和完备距离生成的空间与抽象可测空间？
+  - A.7.1 如何从可数基、完备距离、$ \mathrm{Separable} $ 抽象出由可数基生成的空间，并证明 $ (\mathbb R,+,\cdot,0,1,<) $ 与其连续双射保持可数并交补结构？
+  - A.7.2 如何把 $ \mathcal D $ 层级、连续像集、投影集与普适集在抽象空间表述，使 $ \mathbb R $ 子集定理成为特例？
+  - A.7.3 如何把 $ \mathcal N $、$ \mathcal I $、$ \mathrm{Perfect}(B)\wedge B\in\mathcal C $、$ \dim_H $ 等概念在抽象空间中选择对应结构推广，并比较 $ \mathrm{add},\mathrm{cov},\mathrm{non},\mathrm{cof} $ 等不变量？
+```
+
+## 二、问题树的组织规范
+
+- 总集名称： `# 标题`（总集名称），一个 `## 标题`（领域名）。**不允许任何  H3 / H4 标题**，除记号和备注外，不允许任何非列表正文、导言、按语、小结、来源段、说明段。
+- 允许用引用在写一个领域问题树前写出在提出问题时采用的符号和备注。
+
+示例如下：
+
+```md
+## A 经典力学与数学方法
+
+> 记号：$q$ 为广义坐标，$p$ 为共轭动量，$n$ 为自由度数，$L=T-U$ 为拉格朗日量，$H$ 为哈密顿量取值，$S$ 为作用量，$t$ 为时间。
+> 质点质量 $m$，中心势 $U(r)=-\frac{k}{r}+\beta r^{s}$，$k>0$，$r$ 为极径，$\varphi$ 为极角；角动量 $\mathbf J=\mathbf r\times\mathbf p$，模 $J$，有效势 $V_{\rm eff}(r)=\frac{J^{2}}{2mr^{2}}+U(r)$，能量 $E$，偏心率 $e$，半长轴 $a$，拱点角 $\Phi$。
+> 小振动取简正坐标 $\eta_\alpha$、频率 $\omega_\alpha$；陀螺取惯量 $I_1,I_3$、倾角 $\theta$、欧拉角 $\phi,\psi$；快角变量 $\theta_i$、作用量 $I_i=\frac{1}{2\pi}\oint p_i\,dq_i$。
+> 扰动参数 $\varepsilon$，共振向量 $\mathbf k$，非共振条件 $|\mathbf k\cdot\boldsymbol\omega|\ge\gamma|\mathbf k|^{-\tau}$；相空间测度 $d\Gamma$，李雅普诺夫指数 $\lambda_{\rm L}$，庞加莱截面 $P$。 约束函数 $f_a(q)=0$、$g_a(q,\dot q)=0$，乘子 $\lambda_a$，泊松括号 $\{\cdot,\cdot\}$，路径积分测度 $\mathcal Dq$。有效理论截断尺度 $\Lambda$、匹配尺度 $\mu$；温度 $\Theta$，响应函数 $\chi_{AB}$，拓扑项系数 $\kappa$。观测段 $\mathcal L$ 为似然，$\Delta\varphi$ 为近日点进动量，$\vartheta$ 为待估参数，$\theta_j$ 为约束进似然的干扰参数。以下沿用，不再重给。
+```
+
+- 问题树的形状是有缩进的 Markdown 列表。每个列表项 = **一个问题**。
+- 编号严格嵌套：`A.1` → `A.1.2` → `A.1.2.3` → `A.1.2.3.4`。父节点编号必须是子节点编号的前缀。缩进用两个空格一层。
+
+示例（形状）：
+
+```
+- A.4 如何从组合数学模型通过随机变量及其函数推前出一系列多种互相关联的常见的离散分布模型并研究它们的数学特征？
+  - A.4.1 如何用随机变量推前$n$重伯努利试验结果服从的分布？
+  - A.4.2 如何用随机变量和自然常数的指数指标来描述等单位步长计数模型，并使得它的分布具有自然的特征？
+    - A.4.2.1 多重小概率伯努利试验如何与等长计数模型的分布有和数学和意义上的自然一致性？
+  - A.4.3 如何用随机变量推前对有限总体中抽样结果的分布？
+  - A.4.4 大尺度不放回n样本抽样模型的分布在数学意义上如何退化成n重伯努利试验模型的？
+```
+
+这个示范并不完美，因为我没有声明这个领域或主题的记号和语言，只是做了初等的表述，不过也足够具有意义了。
+
+```
